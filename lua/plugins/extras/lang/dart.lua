@@ -1,45 +1,16 @@
-return {
-  --- https://www.aloisdeniel.com/blog/minimalist-configuration-for-neovim-and-flutter
-  {
-    "neovim/nvim-lspconfig",
-    event = "LazyFile",
-    dependencies = {
-      "mason.nvim",
-      { "mason-org/mason-lspconfig.nvim", config = function() end     },
-    },
-    opts = function(_, opts)
-      local ret = {
-        diagnostics = {},
-        inlay_hints = {
-          enabled = true,
-        },
+  return {
+    --- Dart/Flutter LSP, based on:
+    --- https://www.aloisdeniel.com/blog/minimalist-configuration-for-neovim-and-flutter
+    {
+      "neovim/nvim-lspconfig",
+      opts = {
         codelens = {
-          enabled = true,
-        },
-        document_highlight = {
-          enabled = true,
-        },
-        capabilities = {
-          workspace = {
-            fileOperations = {
-              didRename = true,
-              willRename = true,
-            },
-          },
-        },
-        format = {
-          formatting_options = nil,
-          timeout_ms = nil,
+          enabled = true, -- LazyVim default is false
         },
         servers = {
           dartls = {
-
-            mason = false,
-            cmd = {
-              "dart",
-              "language-server",
-              "--protocol=lsp",
-            },
+            mason = false, -- use the dart binary from the Flutter SDK, not Mason
+            cmd = { "dart", "language-server", "--protocol=lsp" },
             filetypes = { "dart" },
             init_options = {
               onlyAnalyzeProjectsWithOpenFiles = false,
@@ -62,11 +33,7 @@ return {
               },
             },
           },
-          -- ...
         },
-        setup = {},
-      }
-      return vim.tbl_deep_extend("force", opts, ret)
-    end,
-  },
-}
+      },
+    },
+  }
