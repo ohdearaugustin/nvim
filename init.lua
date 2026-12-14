@@ -27,6 +27,7 @@ require("config.lazy")({
       ruby = false, -- enable ruby extension
       rust = true, -- enable rust extension
       terraform = false, -- enable terraform extension
+      toml = true, -- enable toml extension
       typescript = true, -- enable typescript extension
       tex = false, -- enable tex extension
       yaml = true, -- enable yaml extension

@@ -54,6 +54,7 @@ return function(opts)
       { import = "lazyvim.plugins.extras.lang.rust", enabled = opts.nv.lang.rust },
       { import = "lazyvim.plugins.extras.lang.terraform", enabled = opts.nv.lang.terraform },
       { import = "lazyvim.plugins.extras.lang.tex", enabled = opts.nv.lang.tex },
+      { import = "lazyvim.plugins.extras.lang.toml", enabled = opts.nv.lang.toml },
       { import = "lazyvim.plugins.extras.lang.typescript", enabled =  opts.nv.lang.typescript },
       { import = "lazyvim.plugins.extras.lang.yaml", enabled = opts.nv.lang.yaml },
       { import = "lazyvim.plugins.extras.lang.markdown", enabled = opts.nv.lang.markdown },
